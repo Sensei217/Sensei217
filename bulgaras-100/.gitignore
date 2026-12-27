@@ -1,0 +1,7 @@
+node_modules/
+app.js
+prueba/
+*.wav
+v.mp4
+recursos/cancion.mp3
+salida/*.mp4
