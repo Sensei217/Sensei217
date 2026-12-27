@@ -1,5 +1,5 @@
 # Efectos: cue(sonido, tiempo musical, dB, paneo). 1 tiempo = 0,48 s.
-UP.update({'portada':5,'llega la cámara':4,'escáner':9,'se levanta':6,'esfuerzo':6,'bien hecho':4,'taza':3,'vuelve el color':3,'tic grave':-5,'salto':-7,'día 30':1})
+UP.update({'portada':5,'llega la cámara':4,'escáner':9,'se levanta':10,'esfuerzo':6,'bien hecho':4,'taza':3,'vuelve el color':3,'tic grave':-5,'salto':-7,'día 30':1})
 cue('mechanical-shutter-light',.12,3,start=True,why='portada')
 # 0 gancho
 cue('whoosh-slow-soft',1.5,6,-.2,why='recorrido');cue('foley-fabric-touch',1.0,5,why='se coloca');cue('impact-light-firm',2.6,2,why='llega la cámara');cue('pop-medium-in',1.25,1,-.4,why='marcador')
