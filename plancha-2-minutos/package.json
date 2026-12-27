@@ -1,0 +1,1 @@
+{"name":"plancha-2-minutos","private":true,"dependencies":{"three":"*","esbuild":"*","@fastmotion/sfx":"*","@fontsource/anton":"*","@fontsource/jetbrains-mono":"*"}}

@@ -1,0 +1,10 @@
+// node r.js foto 0 12 100   -> fotogramas sueltos en prueba/   | node r.js portada | node r.js video
+const{chromium}=require('playwright'),{spawn}=require('child_process'),fs=require('fs');(async()=>{const[mode,...a]=process.argv.slice(2);const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const mk=async()=>{const p=await b.newPage();p.setDefaultTimeout(0);p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>/error|warn/i.test(m.type())&&console.log(m.text().slice(0,900)));await p.goto('file://'+__dirname+'/page.html');await p.evaluate(()=>window.listo);return p};
+const g=(p,t,q='jpeg')=>p.evaluate(([t,q])=>{t<0?pintaPortada():draw(t);return document.getElementById('c').toDataURL('image/'+q,.95).split(',')[1]},[t,q]);
+if(mode=='foto'){fs.mkdirSync('prueba',{recursive:true});const cola=[...a];await Promise.all([0,1,2,3].slice(0,a.length).map(async()=>{const p=await mk();while(cola.length){const n=cola.shift();fs.writeFileSync(`prueba/${String(n).padStart(3,0)}.jpg`,Buffer.from(await g(p,n/30),'base64'))}}))}
+else if(mode=='portada')fs.writeFileSync('portada.png',Buffer.from(await g(await mk(),-1,'png'),'base64'));
+else{const N=750,ps=await Promise.all([0,1,2,3].map(mk)),ff=spawn('ffmpeg','-v error -y -f image2pipe -c:v mjpeg -framerate 30 -i - -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -crf 16 -preset medium -colorspace bt709 -color_primaries bt709 -color_trc bt709 v.mp4'.split(' '),{stdio:['pipe',1,2]});
+const t0=Date.now(),out={};let nx=0,wr=0;const flush=async()=>{while(out[wr]){const x=out[wr];delete out[wr];wr++;if(!ff.stdin.write(x))await new Promise(r=>ff.stdin.once('drain',r))}};let lock=Promise.resolve();
+await Promise.all(ps.map(async p=>{while(nx<N){const i=nx++;out[i]=Buffer.from(await g(p,i/30),'base64');lock=lock.then(flush);await lock;if(i%50==0)console.log(i,((Date.now()-t0)/1000|0)+'s')}}));await lock;ff.stdin.end();await new Promise(r=>ff.on('close',r))}
+await b.close()})()
