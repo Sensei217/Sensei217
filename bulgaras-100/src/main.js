@@ -53,7 +53,7 @@ const escenas=[
   const M=[['GLÚTEOS',q.P.clone().add(V(-.06,.0,.06)),.16,-190,-250,1.6],['CUÁDRICEPS',q.P.clone().lerp(q.kn0,.55).add(V(.0,.03,.06)),.19,120,-210,2.05],['PANTORRILLA',q.kn0.clone().lerp(q.an0,.4).add(V(0,0,.05)),.12,20,250,2.5]];M.forEach((m,i)=>mus(i,m[1],m[2],['#ff7a1f','#ff4a3a','#ff4a3a'][i],eo((b-m[5]+.3)*2.5)));
   E.ov=()=>{titulo([['POR 30 DÍAS.']],b);M.forEach(m=>etiqueta(m[0],m[1],m[3],m[4],b-m[5]))}}},
 {w:0,f(b,D,t){ // dolor 1
-  const z=[0,.5,1,1.5].reduce((a,h)=>a+(b>=h?Math.exp(-(b-h)*7):0),0),k=.8+.2*S(b*2);E.cam=orb(b,[[0,[0,.95,.45],3.3,42,6,40,-.03],[2,[.03,.92,.45],2.75,30,5,40,.04]]);E.cam.f-=z*1.5;E.hh=3;ch.set(bulgara({k,j:jit(t,2.5),valgo:.12*S(t*70)}),0,'pain');sudor(ch.pos.head,t,12);mus(0,ch.pos.P.clone().lerp(ch.pos.kn0,.55).add(V(0,.02,.04)),.21,'#ff2a20',.6+.4*S(b*PI*2));E.red=.35;
+  const z=[0,.5,1,1.5].reduce((a,h)=>a+(b>=h?Math.exp(-(b-h)*7):0),0),k=.8+.2*S(b*2);E.cam=orb(b,[[0,[0,1.02,.45],3.6,42,6,40,-.03],[2,[.03,1.12,.45],3.3,30,5,40,.04]]);E.cam.f-=z*1.5;E.hh=3;ch.set(bulgara({k,j:jit(t,2.5),valgo:.12*S(t*70)}),0,'pain');sudor(ch.pos.head,t,12);mus(0,ch.pos.P.clone().lerp(ch.pos.kn0,.55).add(V(0,.02,.04)),.21,'#ff2a20',.6+.4*S(b*PI*2));E.red=.35;
   E.ov=()=>{titulo([['REPETICIÓN 30:'],['¡ARDE!',ROJO]],b);lineasTemblor(ch.pos.kn0,t,1.7);hud(1,30)}}},
 {w:0,f(b,D,t){ // cambia de pierna
   E.cam=orb(b,[[0,[-.05,1.22,.45],4.4,64,7,42,.03],[1,[-.05,1.2,.45],4.1,52,7,42],[2,[0,1.28,.45],2.6,46,4,42,-.03]]);E.hh=2;const p=b<.9?mezcla(bulgara({k:.1,pierna:0,j:jit(t,2)}),bulgara({k:.1,pierna:1,j:jit(t,2)}),io(b/.8)):bulgara({k:.1+.5*io((b-.9)/.9),pierna:1,j:jit(t,2)});ch.set(p,0,b>.9?'open':'pain');sudor(ch.pos.head,t,11);E.red=.3;
@@ -76,7 +76,7 @@ tablero(0,1,1,0),
 tablero(1,14,14,.56),
 {w:.78,f(b,D,t){ // el chiste se resuelve
   const d=b<.55?io(b/.55):1-io((b-.65)/.45),al=b<.65?0:eo((b-.8)/.4);ch.set(agacha({d,alto:al}),.5,b<.6?'flat':'win');const h=ch.pos.h1,s=V(.36*S(.5)+.1,.03,.4+.36*Math.cos(.5));if(b<.58)control(s,.6+2.4);else control(h.clone().add(V(0,.05,.03)),.2,1.25*al);
-  E.cam=orb(b,[[0,[.08,1.0,.42],3.7,-14,7,42],[1.1,[.03,1.46,.42],4.5,6,5,42],[3,[.03,1.47,.42],4.35,20,5,42]]);if(b>1.1)rays.visible=true;rays.position.set(0,1.6,-.9);rays.rotation.z=t*.3;rays.material.opacity=.2;
+  E.cam=orb(b,[[0,[.08,1.36,.42],4.4,-14,7,42],[1.1,[.03,1.46,.42],4.5,6,5,42],[3,[.03,1.47,.42],4.35,20,5,42]]);if(b>1.1)rays.visible=true;rays.position.set(0,1.6,-.9);rays.rotation.z=t*.3;rays.material.opacity=.2;
   E.ov=()=>{titulo([['DÍA 18: LO'],['RECOGES FÁCIL.',ORO]],b);if(b>1.3)at(800,1290,L(.4,1,back((b-1.3)/.3)),.04,()=>{rr(-245,-58,490,116,24,'#0b0c14','#fff',6);txt('CONTROL 1 - 1 TÚ',0,4,60,ORO,'center',0)});chk(800,1440,b-1.6)}}},
 tablero(14,30,30,1),
 {w:1,f(b,D,t){ // total
