@@ -69,9 +69,9 @@ tablero(1,7,7,.48),
   E.cam=orb(b,[[0,[0,1.42,.35],3.1,-30,3,40],[2,[0,1.4,.35],2.6,14,2,40]],eo);const q=pie({arms:'lado'});ch.set(q,.4,'flat');U.uX.value=1;E.dim=.1;U.uAbs.value.set(.2,.95,1.1,.95);U.uAbsN.value=Math.floor(cl(b/1.5)*8.99);E.ov=()=>titulo([['TU ABDOMEN'],['SE HACE FUERTE.',CEL]],b)}},
 tablero(7,14,14,.62),
 {w:.78,f(b,D,t){ // el chiste se resuelve
-  const A=cama({a:0}),q1=cama({a:.9}),X=pie({x:-.35,z:.35,yaw:.5,arms:'arriba'}),M=pie({x:-.9,z:-.1,yaw:.5,arms:'arriba',y:.62});M.a0.y+=.12;M.a1.y+=.05;M.k0=M.k1=V(.6,.3,.6);let p,g;
+  const A=cama({a:0}),q1=cama({a:.9}),X=pie({x:-.35,z:.35,yaw:.5,arms:'arriba'}),M=pie({x:-.9,z:-.1,yaw:.5,arms:'arriba',y:.2});M.a0.y=.78;M.a1.y=.7;M.k0=M.k1=V(.6,.3,.6);let p,g;
   if(b<.35)p=mezcla(A,q1,io(b/.35));else if(b<.75)p=mezcla(q1,M,io((b-.35)/.4)*1);else if(b<1.1)p=mezcla(M,pie({x:-.35,z:.35,yaw:.5,arms:'arriba',k:1}),Math.pow((b-.75)/.35,1.6));else p=pie({x:-.35,z:.35,yaw:.5,arms:'arriba',k:1-back((b-1.1)/.5)});
-  ch.set(p,.5,b<.35?'flat':'win');E.cam=orb(b,[[0,[-1.3,1.15,-.8],3.6,46,14,42],[1.1,[-.42,1.42,.3],4.7,30,8,42],[3,[-.35,1.45,.35],4.4,16,7,42]]);E.shk=b>1.1?.5*Math.exp(-(b-1.1)*7):0;E.ov=()=>{titulo([['DÍA 18: SALTAS'],['DE LA CAMA.',ORO]],b);if(b>1.35)at(845,1230,L(.4,1,back((b-1.35)/.3)),.05,()=>{rr(-205,-58,410,116,24,'#0b0c14','#fff',6);txt('CAMA 1 - 1 TÚ',0,4,60,ORO,'center',0)});chk(845,1375,b-1.65)}}},
+  ch.set(p,.5,b<.35?'flat':'win');E.cam=orb(b,[[0,[-1.3,1.15,-.8],3.6,46,14,42],[.7,[-.8,1.6,-.1],4.5,37,9,42],[1.1,[-.42,1.55,.3],4.7,30,8,42],[3,[-.35,1.45,.35],4.4,16,7,42]]);E.shk=b>1.1?.5*Math.exp(-(b-1.1)*7):0;E.ov=()=>{titulo([['DÍA 18: SALTAS'],['DE LA CAMA.',ORO]],b);if(b>1.35)at(845,1230,L(.4,1,back((b-1.35)/.3)),.05,()=>{rr(-205,-58,410,116,24,'#0b0c14','#fff',6);txt('CAMA 1 - 1 TÚ',0,4,60,ORO,'center',0)});chk(845,1375,b-1.65)}}},
 tablero(14,21,21,.8),
 {w:.88,f(b,D,t){ // épico
   E.cam=orb(b,[[0,[0,.65,.45],4.2,-42,12,42],[2,[0,.65,.45],4.6,34,11,42]],io);ch.set(plancha({br:S(t*5)*.4}),.8,'smile');E.lib=1;U.uGlow.value.w=.35;E.oro=.25;E.ov=()=>{titulo([['FIRME COMO'],['UNA MESA.',ORO]],b);hud(24,112)}}},

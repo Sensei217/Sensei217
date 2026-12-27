@@ -10,7 +10,7 @@ export function post(T,R,W,H){const o=(w,h,x={})=>new T.WebGLRenderTarget(w,h,{t
   gl_FragColor=vec4(1.-clamp(o/float(N)*2.3,0.,.8));}`,{d:A.depthTexture,n:.05,f:30,tn:new T.Vector2,px:new T.Vector2(1/hw,1/hh)});
  const mAb=m(dep+`uniform sampler2D t;uniform vec2 px;void main(){float z=Z(v),s=0.,w=0.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){vec2 q=v+vec2(float(i),float(j))*px;float k=exp(-abs(Z(q)-z)*14.);s+=texture2D(t,q).r*k;w+=k;}gl_FragColor=vec4(s/w);}`,{d:A.depthTexture,n:.05,f:30,t:ao.texture,px:new T.Vector2(1/hw,1/hh)});
  const mD=m(dep+`uniform sampler2D t;uniform float fo;uniform vec2 px;void main(){vec4 s=vec4(0.);for(int i=0;i<4;i++)for(int j=0;j<4;j++){vec2 q=v+(vec2(float(i),float(j))-1.5)*px;float k=.02+smoothstep(.35,1.1,Z(q)-fo);s+=vec4(min(texture2D(t,q).rgb,vec3(4.))*k,k);}gl_FragColor=vec4(s.rgb/s.a,s.a/16.);}`,{d:A.depthTexture,n:.05,f:30,t:A.texture,fo:3,px:new T.Vector2(1/W,1/H)});
- const mB=m(`uniform sampler2D t;void main(){gl_FragColor=vec4(max(vec3(0.),texture2D(t,v).rgb-1.02)*1.2,1.);}`,{t:A.texture});
+ const mB=m(`uniform sampler2D t;void main(){vec3 c=min(texture2D(t,v).rgb,vec3(4.));float m=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*max(0.,m-1.05)/max(m,.001)*1.1,1.);}`,{t:A.texture});
  const mG=m(`uniform sampler2D t;uniform vec2 dr;void main(){vec4 s=vec4(0.);float w=0.;for(int i=-7;i<=7;i++){float k=exp(-float(i*i)/22.);s+=texture2D(t,v+dr*float(i))*k;w+=k;}gl_FragColor=s/w;}`,{t:null,dr:new T.Vector2});
  const mF=m(dep+`uniform sampler2D t,o,bl,gw;uniform float fo,blur,sat,red,oro,mb,dim,ex;
   vec3 sm(vec2 p){vec3 a=texture2D(t,p).rgb;a*=mix(1.,texture2D(o,p).r,.9);float k=smoothstep(.45,2.2,Z(p)-fo)*min(1.,blur*1.15);k=max(k,blur>1.2?.0:0.);return mix(a,texture2D(bl,p).rgb*.92,k);}
